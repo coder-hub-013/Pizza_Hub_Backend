@@ -160,6 +160,7 @@ export const login = async (req, res) => {
                         message: "Verification token has expired",
                     });
                 }
+                console.log(token)
 
                 const verifyLink = `https://pizza-hub-backend-10ya.onrender.com/router/auth/verification-link/${token}`;
 
@@ -209,6 +210,26 @@ export const login = async (req, res) => {
                     </div>
                 `;
 
+
+                console.log(
+    "Brevo API key exists:",
+    !!process.env.BREVO_API_KEY
+);
+
+console.log(
+    "Brevo API key length:",
+    process.env.BREVO_API_KEY?.length
+);
+
+                console.log(
+    "Brevo API key :",
+    process.env.BREVO_API_KEY
+);
+
+console.log(
+    "Brevo API key prefix:",
+    process.env.BREVO_API_KEY?.substring(0, 8)
+);
                 const result =
                     await brevo.transactionalEmails.sendTransacEmail({
 
@@ -230,7 +251,11 @@ export const login = async (req, res) => {
 
                     });
 
-                return res.status(401).json({
+                console.log(
+    "Brevo API key length:",
+    result
+);
+                return res.status(200).json({
                     message: "Verification link send successfully vie email",
                 });
             }
