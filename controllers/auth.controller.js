@@ -41,6 +41,7 @@ export const register = async (req, res) => {
                     firstName: req.body.data.firstName,
                     lastName: req.body.data.lastName,
                     phone: req.body.data.phone,
+                    isEmailVerified:true
                 });
 
                 const verifyLink = `https://pizza-hub-backend-10ya.onrender.com/router/auth/verification-link/${token}`;
