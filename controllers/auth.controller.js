@@ -112,6 +112,7 @@ export const register = async (req, res) => {
                         htmlContent: html,
 
                     });
+                console.log(result,'bervo result')
                 return res
                     .status(200)
                     .json({ message: "Verification link send successfully vie email" });
@@ -165,6 +166,7 @@ export const login = async (req, res) => {
 
                 const verifyLink = `https://pizza-hub-backend-10ya.onrender.com/router/auth/verification-link/${token}`;
 
+                  console.log(verifyLink)
                 const html = `
                     <div style="
                         font-family: Arial, sans-serif;
@@ -252,10 +254,7 @@ console.log(
 
                     });
 
-                console.log(
-    "Brevo API key length:",
-    result
-);
+                console.log("brevo result",  result);
                 return res.status(200).json({
                     message: "Verification link send successfully vie email",
                 });
