@@ -32,9 +32,8 @@ export const register = async (req, res) => {
                 const newUser = await User({
                     email: req.body.data.email,
                     password: newPassword,
-                    isEmailVerified:true
-                    // verificationToken: token,
-                    // verificationTokenExpires: new Date(Date.now() + 5 * 60 * 1000),
+                    verificationToken: token,
+                    verificationTokenExpires: new Date(Date.now() + 5 * 60 * 1000),
                 });
                 const savedUser = await newUser.save();
                 const savedUserProfile = await UserProfiles.create({
@@ -43,10 +42,6 @@ export const register = async (req, res) => {
                     lastName: req.body.data.lastName,
                     phone: req.body.data.phone,
                 });
-                return res
-                    .status(200)
-                    .json({ message: "Register Successfully" });
-
                 const verifyLink = `https://pizza-hub-backend-10ya.onrender.com/router/auth/verification-link/${token}`;
 
                 const html = `
@@ -115,7 +110,6 @@ export const register = async (req, res) => {
                         htmlContent: html,
 
                     });
-                console.log(result,'bervo result')
                 return res
                     .status(200)
                     .json({ message: "Verification link send successfully vie email" });
@@ -165,11 +159,8 @@ export const login = async (req, res) => {
                         message: "Verification token has expired",
                     });
                 }
-                console.log(token)
-
                 const verifyLink = `https://pizza-hub-backend-10ya.onrender.com/router/auth/verification-link/${token}`;
 
-                  console.log(verifyLink)
                 const html = `
                     <div style="
                         font-family: Arial, sans-serif;
@@ -216,26 +207,6 @@ export const login = async (req, res) => {
                     </div>
                 `;
 
-
-                console.log(
-    "Brevo API key exists:",
-    !!process.env.BREVO_API_KEY
-);
-
-console.log(
-    "Brevo API key length:",
-    process.env.BREVO_API_KEY?.length
-);
-
-                console.log(
-    "Brevo API key :",
-    process.env.BREVO_API_KEY
-);
-
-console.log(
-    "Brevo API key prefix:",
-    process.env.BREVO_API_KEY?.substring(0, 8)
-);
                 const result =
                     await brevo.transactionalEmails.sendTransacEmail({
 
@@ -257,7 +228,6 @@ console.log(
 
                     });
 
-                console.log("brevo result",  result);
                 return res.status(200).json({
                     message: "Verification link send successfully vie email",
                 });
@@ -318,7 +288,6 @@ export const logout = async (req, res) => {
 }
 
 export const forgot_password = async (req, res) => {
-    return res.status(400).json({success:false,message:"Email service currently unavailable"});
     try {
         const { email } = req.body;
 
@@ -428,10 +397,6 @@ export const forgot_password = async (req, res) => {
 
             });
 
-
-        console.log("Reset email:", result);
-
-
         return res.status(200).json({
 
             success: true,
@@ -451,7 +416,6 @@ export const forgot_password = async (req, res) => {
 };
 
 export const reset_password = async (req, res) => {
-    return res.status(400).json({success:false,message:"Email service currently unavailable"});
     try {
         const { token } = req.params;
 
@@ -510,7 +474,6 @@ export const reset_password = async (req, res) => {
 }
 
 export const verify_token = async (req, res) => {
-    return res.status(400).json({success:false,message:"Email service currently unavailable"});
     try {
         const { token } = req.params;
 
