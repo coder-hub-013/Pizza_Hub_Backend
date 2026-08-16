@@ -32,8 +32,9 @@ export const register = async (req, res) => {
                 const newUser = await User({
                     email: req.body.data.email,
                     password: newPassword,
-                    verificationToken: token,
-                    verificationTokenExpires: new Date(Date.now() + 5 * 60 * 1000),
+                    isEmailVerified:true
+                    // verificationToken: token,
+                    // verificationTokenExpires: new Date(Date.now() + 5 * 60 * 1000),
                 });
                 const savedUser = await newUser.save();
                 const savedUserProfile = await UserProfiles.create({
@@ -41,8 +42,10 @@ export const register = async (req, res) => {
                     firstName: req.body.data.firstName,
                     lastName: req.body.data.lastName,
                     phone: req.body.data.phone,
-                    isEmailVerified:true
                 });
+                return res
+                    .status(200)
+                    .json({ message: "Verification link send successfully vie email" });
 
                 const verifyLink = `https://pizza-hub-backend-10ya.onrender.com/router/auth/verification-link/${token}`;
 
@@ -315,6 +318,7 @@ export const logout = async (req, res) => {
 }
 
 export const forgot_password = async (req, res) => {
+    return res.status(400).json({success:false,message:"Email service currently unavailable"});
     try {
         const { email } = req.body;
 
@@ -447,6 +451,7 @@ export const forgot_password = async (req, res) => {
 };
 
 export const reset_password = async (req, res) => {
+    return res.status(400).json({success:false,message:"Email service currently unavailable"});
     try {
         const { token } = req.params;
 
@@ -505,6 +510,7 @@ export const reset_password = async (req, res) => {
 }
 
 export const verify_token = async (req, res) => {
+    return res.status(400).json({success:false,message:"Email service currently unavailable"});
     try {
         const { token } = req.params;
 
