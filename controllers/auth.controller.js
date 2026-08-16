@@ -45,7 +45,7 @@ export const register = async (req, res) => {
                 });
                 return res
                     .status(200)
-                    .json({ message: "Verification link send successfully vie email" });
+                    .json({ message: "Register Successfully" });
 
                 const verifyLink = `https://pizza-hub-backend-10ya.onrender.com/router/auth/verification-link/${token}`;
 
